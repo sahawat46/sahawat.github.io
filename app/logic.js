@@ -3663,9 +3663,32 @@ function showGroupBreakdown(key){
 }
 let _lastBreakdown = null; // { title, jobsList, histAmount } — ใช้รีเฟรชป็อปอัพนี้เองหลังกดตรวจสอบแล้ว/แก้ไข
 let _breakdownSearchTerm = '';
+let _breakdownDupOnly = false;   // ตัวกรอง "แสดงเฉพาะงานที่อาจซ้ำ"
+let _breakdownDupCache = null;   // Map: job.id -> งานที่อาจซ้ำด้วย (คำนวณครั้งเดียว ไม่คำนวณใหม่ทุกครั้งที่พิมพ์ค้นหา)
+function getBreakdownDups(){
+  if(!_breakdownDupCache){
+    _breakdownDupCache = new Map();
+    ((_lastBreakdown && _lastBreakdown.jobsList) || []).forEach(j=>_breakdownDupCache.set(j.id, findExistingDuplicatesFor(j)));
+  }
+  return _breakdownDupCache;
+}
+// รายการที่แสดงอยู่ในป๊อปอัพตอนนี้ (หลังค้นหา/กรองซ้ำแล้ว) — ใช้ทั้งตอนแสดงผลและตอนดาวน์โหลด Excel
+function getBreakdownVisibleJobs(){
+  const q = _breakdownSearchTerm.trim().toLowerCase();
+  let list = ((_lastBreakdown && _lastBreakdown.jobsList) || []).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  if(q) list = list.filter(j=>(j.job||'').toLowerCase().includes(q) || (j.quote||'').toLowerCase().includes(q));
+  if(_breakdownDupOnly){ const d = getBreakdownDups(); list = list.filter(j=>(d.get(j.id)||[]).length>0); }
+  return list;
+}
+function toggleBreakdownDupOnly(on){
+  _breakdownDupOnly = !!on;
+  renderBreakdownRows(_breakdownSearchTerm);
+}
 function showSalesBreakdown(title, jobsList, histAmount){
   _lastBreakdown = { title, jobsList, histAmount };
   _breakdownSearchTerm = '';
+  _breakdownDupOnly = false;
+  _breakdownDupCache = null;
   const box = $('breakdownBody');
   const titleEl = $('breakdownTitle');
   if(!box || !titleEl) return;
@@ -3675,6 +3698,9 @@ function showSalesBreakdown(title, jobsList, histAmount){
       <input type="text" id="breakdownSearch" placeholder="ค้นหาชื่องาน / เลขที่ใบเสนอราคา..." oninput="window.filterBreakdownRows(this.value)" style="flex:1;min-width:0;padding:7px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;font-family:inherit;">
       <button onclick="window.exportBreakdownExcel()" class="btn ghost" style="padding:6px 12px;font-size:12.5px;white-space:nowrap;flex-shrink:0;">⬇ Excel</button>
     </div>
+    <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#B03A2E;cursor:pointer;margin:0 0 8px;">
+      <input type="checkbox" id="breakdownDupOnly" onchange="window.toggleBreakdownDupOnly(this.checked)"> ⚠ แสดงเฉพาะงานที่อาจซ้ำ (<span id="breakdownDupCount">0</span> งาน)
+    </label>
     <div id="breakdownTableWrap"></div>`;
   renderBreakdownRows('');
   $('breakdownModal').style.display = 'flex';
@@ -3684,10 +3710,12 @@ function renderBreakdownRows(term){
   const wrap = $('breakdownTableWrap');
   if(!wrap || !_lastBreakdown) return;
   const q = _breakdownSearchTerm.trim().toLowerCase();
-  const all = (_lastBreakdown.jobsList||[]).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
-  const sorted = q ? all.filter(j=>(j.job||'').toLowerCase().includes(q) || (j.quote||'').toLowerCase().includes(q)) : all;
+  const sorted = getBreakdownVisibleJobs();
+  const dupMap = getBreakdownDups();
+  const cnt = $('breakdownDupCount');
+  if(cnt) cnt.textContent = [...dupMap.values()].filter(a=>a.length).length;
   const rowsHtml = sorted.map(j=>{
-    const dups = findExistingDuplicatesFor(j);
+    const dups = dupMap.get(j.id) || [];
     const warnHtml = dups.length ? `
       <div style="margin-top:4px;background:#FDECEA;border:1px solid #F1948A;border-radius:6px;padding:4px 8px;font-size:11px;color:#B03A2E;">
         ⚠ อาจซ้ำกับ "${escapeHtml(dups[0].job||'ไม่มีชื่องาน')}" (${(Number(dups[0].salesAmount)||0).toLocaleString()} บาท)
@@ -3712,12 +3740,12 @@ function renderBreakdownRows(term){
   }).join('');
   const jobsTotal = sorted.reduce((s,j)=>s+(Number(j.salesAmount)||0),0);
   const hist = Math.max(0, Math.round(_lastBreakdown.histAmount||0));
-  const showHist = !q; // ยอดขายย้อนหลังไม่มีรายละเอียดระดับงาน จึงไม่รวมเมื่อกำลังค้นหา/กรองอยู่
+  const showHist = !q && !_breakdownDupOnly; // ยอดขายย้อนหลังไม่มีรายละเอียดระดับงาน จึงไม่รวมเมื่อกำลังค้นหา/กรองอยู่
   wrap.innerHTML = `
     <div style="max-height:60vh;overflow:auto;">
       <table class="rep-table">
         <thead><tr><th>ชื่องาน</th><th style="text-align:left;">เลขที่ใบเสนอราคา</th><th>เซลล์</th><th>วันที่</th><th>ประเภทลูกค้า</th><th style="text-align:right;">ยอดขาย</th><th>จัดการ</th></tr></thead>
-        <tbody>${rowsHtml || `<tr><td colspan="7" style="text-align:center;color:var(--ink-soft);">${q?'ไม่พบรายการที่ค้นหา':'ไม่มีรายการงานในช่วงนี้'}</td></tr>`}</tbody>
+        <tbody>${rowsHtml || `<tr><td colspan="7" style="text-align:center;color:var(--ink-soft);">${q?'ไม่พบรายการที่ค้นหา':(_breakdownDupOnly?'ไม่พบงานที่อาจซ้ำ ✓':'ไม่มีรายการงานในช่วงนี้')}</td></tr>`}</tbody>
         <tfoot>
           <tr><td colspan="5">รวมจากรายการงาน (${sorted.length} งาน)</td><td style="text-align:right;font-weight:700;">${jobsTotal.toLocaleString()}</td><td></td></tr>
           ${showHist && hist ? `<tr><td colspan="5" style="color:var(--ink-soft);">+ ยอดขายย้อนหลังที่นำเข้าจากรายงานเก่า (ไม่มีรายละเอียดระดับงาน)</td><td style="text-align:right;color:var(--ink-soft);">${hist.toLocaleString()}</td><td></td></tr>` : ''}
@@ -3733,9 +3761,7 @@ function filterBreakdownRows(term){
 }
 function exportBreakdownExcel(){
   if(!_lastBreakdown) return;
-  const q = _breakdownSearchTerm.trim().toLowerCase();
-  const all = (_lastBreakdown.jobsList||[]).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
-  const sorted = q ? all.filter(j=>(j.job||'').toLowerCase().includes(q) || (j.quote||'').toLowerCase().includes(q)) : all;
+  const sorted = getBreakdownVisibleJobs();
   if(!sorted.length){ toast('ไม่มีรายการให้ดาวน์โหลด'); return; }
   const rows = sorted.map(j=>({
     "ชื่องาน": j.job||'',
@@ -4801,6 +4827,7 @@ async function deleteJobFromBreakdown(id){
   await deleteJob(id);
   if(!_lastBreakdown) return;
   _lastBreakdown.jobsList = (_lastBreakdown.jobsList||[]).filter(j=>jobs.some(x=>x.id===j.id));
+  _breakdownDupCache = null;
   renderBreakdownRows(_breakdownSearchTerm);
 }
 
@@ -5510,9 +5537,14 @@ async function markJobDuplicateReviewed(id){
   const j = jobs.find(x=>x.id===id);
   if(!j) return;
   j.duplicateReviewed = true;
-  await saveSingleJob(id);
+  const saved = await saveSingleJob(id);
+  if(!saved){
+    j.duplicateReviewed = false;
+    toast('⚠ ยังไม่ได้บันทึกว่าตรวจสอบแล้ว (บันทึกไม่สำเร็จ) กรุณากดอีกครั้งค่ะ', 5000);
+    return;
+  }
   toast('✓ ตรวจสอบแล้ว ไม่แจ้งเตือนซ้ำอีก');
-  if(_lastBreakdown) showSalesBreakdown(_lastBreakdown.title, _lastBreakdown.jobsList, _lastBreakdown.histAmount);
+  if(_lastBreakdown){ _breakdownDupCache = null; renderBreakdownRows(_breakdownSearchTerm); } // คงคำค้นหา/ตัวกรองไว้ ไม่เด้งกลับไปหน้าแรก
 }
 
 // คืน Promise<boolean> — true = ให้บันทึกต่อได้ (ไม่พบ/ผู้ใช้ยืนยันว่าไม่ซ้ำ), false = ยกเลิกการบันทึก
@@ -5909,6 +5941,7 @@ setInterval(checkEmailReminders, 5*60000);
   window.showGroupBreakdown = showGroupBreakdown;
   window.closeBreakdownModal = closeBreakdownModal;
   window.filterBreakdownRows = filterBreakdownRows;
+  window.toggleBreakdownDupOnly = toggleBreakdownDupOnly;
   window.exportBreakdownExcel = exportBreakdownExcel;
   window.editJobFromBreakdown = editJobFromBreakdown;
   window.deleteJobFromBreakdown = deleteJobFromBreakdown;
