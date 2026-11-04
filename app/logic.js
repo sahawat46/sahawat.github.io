@@ -3697,6 +3697,7 @@ function renderBreakdownRows(term){
     return `
     <tr style="${dups.length ? 'background:#FDECEA;' : ''}">
       <td>${escapeHtml(j.job||'ไม่มีชื่องาน')}${warnHtml}</td>
+      <td style="text-align:left;white-space:nowrap;">${escapeHtml(j.quote||'-')}</td>
       <td>${sellerDisplay(j)}</td>
       <td>${formatDate(j.date)}</td>
       <td>${escapeHtml(j.customerType||'-')}</td>
@@ -3715,12 +3716,12 @@ function renderBreakdownRows(term){
   wrap.innerHTML = `
     <div style="max-height:60vh;overflow:auto;">
       <table class="rep-table">
-        <thead><tr><th>ชื่องาน</th><th>เซลล์</th><th>วันที่</th><th>ประเภทลูกค้า</th><th style="text-align:right;">ยอดขาย</th><th>จัดการ</th></tr></thead>
-        <tbody>${rowsHtml || `<tr><td colspan="6" style="text-align:center;color:var(--ink-soft);">${q?'ไม่พบรายการที่ค้นหา':'ไม่มีรายการงานในช่วงนี้'}</td></tr>`}</tbody>
+        <thead><tr><th>ชื่องาน</th><th style="text-align:left;">เลขที่ใบเสนอราคา</th><th>เซลล์</th><th>วันที่</th><th>ประเภทลูกค้า</th><th style="text-align:right;">ยอดขาย</th><th>จัดการ</th></tr></thead>
+        <tbody>${rowsHtml || `<tr><td colspan="7" style="text-align:center;color:var(--ink-soft);">${q?'ไม่พบรายการที่ค้นหา':'ไม่มีรายการงานในช่วงนี้'}</td></tr>`}</tbody>
         <tfoot>
-          <tr><td colspan="4">รวมจากรายการงาน (${sorted.length} งาน)</td><td style="text-align:right;font-weight:700;">${jobsTotal.toLocaleString()}</td><td></td></tr>
-          ${showHist && hist ? `<tr><td colspan="4" style="color:var(--ink-soft);">+ ยอดขายย้อนหลังที่นำเข้าจากรายงานเก่า (ไม่มีรายละเอียดระดับงาน)</td><td style="text-align:right;color:var(--ink-soft);">${hist.toLocaleString()}</td><td></td></tr>` : ''}
-          <tr><td colspan="4" style="font-weight:700;">รวมทั้งหมด</td><td style="text-align:right;font-weight:700;">${(jobsTotal+(showHist?hist:0)).toLocaleString()}</td><td></td></tr>
+          <tr><td colspan="5">รวมจากรายการงาน (${sorted.length} งาน)</td><td style="text-align:right;font-weight:700;">${jobsTotal.toLocaleString()}</td><td></td></tr>
+          ${showHist && hist ? `<tr><td colspan="5" style="color:var(--ink-soft);">+ ยอดขายย้อนหลังที่นำเข้าจากรายงานเก่า (ไม่มีรายละเอียดระดับงาน)</td><td style="text-align:right;color:var(--ink-soft);">${hist.toLocaleString()}</td><td></td></tr>` : ''}
+          <tr><td colspan="5" style="font-weight:700;">รวมทั้งหมด</td><td style="text-align:right;font-weight:700;">${(jobsTotal+(showHist?hist:0)).toLocaleString()}</td><td></td></tr>
         </tfoot>
       </table>
     </div>`;
