@@ -182,7 +182,7 @@ export default function Home() {
     </div>
     <div className="field" style={{"position":"relative"}} id="f_leadWrapper">
       <label>มาจาก Lead (ถ้ามี) — <span style={{"fontWeight":"400","color":"var(--ink-soft)","fontSize":"11.5px"}}>ใช้ได้กับ: เวปใหม่ / เวปใหม่(แอดมิน) / สหวัฒน์ใหม่</span></label>
-      <input type="text" id="f_leadSearch" placeholder="พิมพ์ 2 ตัวอักษรเพื่อค้นหา หรือกดเพื่อดูทั้งหมด" autocomplete="off" />
+      <input type="text" id="f_leadSearch" placeholder="พิมพ์ชื่อ/เบอร์เพื่อค้นหา หรือกดเพื่อดูทั้งหมด" autocomplete="off" />
       <button type="button" className="lead-clear-btn" id="f_leadClearBtn" title="ล้างค่า">✕</button>
       <input type="hidden" id="f_leadId" value="" />
       <div id="leadSuggestBox" className="lead-suggest"></div>

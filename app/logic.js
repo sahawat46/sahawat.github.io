@@ -1898,22 +1898,36 @@ function renderLeadSuggestions(query, showAll=false){
   const box = $("leadSuggestBox");
   if(!box) return;
   const q = (query||"").trim().toLowerCase();
-  // ข้อ 8: trigger ที่ 3 ตัวอักษร หรือ show all เมื่อ focus
-  if(!showAll && q.length < 2){ closeLeadSuggest(); return; }
-  const allSorted = leads.slice().sort((a,b)=>(a.customerName||"").localeCompare(b.companyName||a.customerName||"","th"));
+  // พิมพ์ได้ตั้งแต่ 1 ตัวอักษร (ลูกค้าบางคนชื่อตัวเดียว เช่น "T") หรือ show all เมื่อ focus
+  if(!showAll && q.length < 1){ closeLeadSuggest(); return; }
+  const nameOf = l => l.nickname || l.customerName || '';
+  const byName = (a,b)=>nameOf(a).localeCompare(nameOf(b),"th");
+  const allSorted = leads.slice().sort(byName);
+  // จัดอันดับความตรง (เลขน้อย = ตรงมาก): 0 ชื่อที่แสดงตรงเป๊ะ · 0.5 ชื่ออื่นตรงเป๊ะ · 1 ขึ้นต้นด้วยคำค้น · 2 คำใดคำหนึ่งในชื่อขึ้นต้นด้วยคำค้น · 3 มีคำค้นอยู่ในข้อมูลใดๆ (เฉพาะคำค้น 2 ตัวอักษรขึ้นไป)
+  // คำค้น 1 ตัวอักษรไม่ค้นแบบ "มีอยู่ตรงไหนก็ได้" เพราะจะได้เกือบทุกคน (เช่น "t" อยู่ในเกือบทุกชื่ออังกฤษ)
+  const leadScore = l=>{
+    const names = [l.nickname, l.customerName, l.companyName, l.lineOrFb].map(v=>(v||'').toString().toLowerCase().trim()).filter(Boolean);
+    if(nameOf(l).toString().toLowerCase().trim() === q) return 0;   // ชื่อที่แสดงในรายการตรงเป๊ะ
+    if(names.some(v=>v===q)) return 0.5;                            // ตรงเป๊ะที่ชื่อไลน์/บริษัท/ชื่อเดิม
+    if(names.some(v=>v.startsWith(q))) return 1;
+    if(names.some(v=>v.split(/[\s\-_()\/.,]+/).some(w=>w && w.startsWith(q)))) return 2;
+    if(q.length >= 2){
+      // ค้นหาได้ทั้งชื่อลูกค้า, ชื่อที่เรียกเอง, ชื่อไลน์/FB, ชื่อบริษัท, เบอร์โทร, และเลขรหัส Lead
+      const hay = `${l.customerName||''} ${l.nickname||''} ${l.companyName||''} ${l.lineOrFb||''} ${(l.phones||[]).filter(Boolean).join(' ')} ${l.no||''}`.toLowerCase();
+      if(hay.includes(q)) return 3;
+    } else if(String(l.no||'') === q) return 3;
+    return Infinity;
+  };
   const matches = showAll && !q
     ? allSorted
-    : allSorted.filter(l=>{
-        // ค้นหาได้ทั้งชื่อลูกค้า, ชื่อที่เรียกเอง, ชื่อไลน์/FB, ชื่อบริษัท, เบอร์โทร, และเลขรหัส Lead
-        const hay = `${l.customerName||''} ${l.nickname||''} ${l.companyName||''} ${l.lineOrFb||''} ${(l.phones||[]).filter(Boolean).join(' ')} ${l.no||''}`.toLowerCase();
-        return hay.includes(q);
-      });
+    : leads.map(l=>({l, s:leadScore(l)})).filter(x=>x.s<Infinity).sort((x,y)=>x.s-y.s || byName(x.l,y.l)).map(x=>x.l);
   if(!matches.length){
     box.innerHTML = `<div class="lead-suggest-empty">ไม่พบ Lead ที่ตรงกับ "${escapeHtml(query)}"</div>`;
     box.classList.add('open');
     return;
   }
   box.innerHTML = (showAll && !q ? `<div class="lead-suggest-item" style="color:var(--ink-soft);font-size:11.5px;cursor:default;background:#F7F2E6;">รายการ Lead ทั้งหมด (${matches.length} รายการ) — เรียงตามตัวอักษร</div>` : "") +
+    (!(showAll && !q) && matches.length>30 ? `<div class="lead-suggest-item" style="color:var(--ink-soft);font-size:11.5px;cursor:default;background:#F7F2E6;">พบ ${matches.length} รายการ — แสดง 30 รายการแรก พิมพ์เพิ่มเพื่อกรองให้แคบลง</div>` : "") +
     matches.slice(0,30).map(l=>{
       // แสดง "ชื่อที่เรียก" เป็นชื่อหลักถ้ามี (เพราะเป็นชื่อที่พนักงานตั้งเองให้จำง่าย) ส่วนชื่อลูกค้า/ชื่อไลน์เดิมโชว์เป็นข้อมูลย่อย
       const primaryName = l.nickname || l.customerName || 'ไม่ระบุชื่อ';
