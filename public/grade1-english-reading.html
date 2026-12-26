@@ -1051,11 +1051,20 @@
           });
         });
 
-        // Colours the words that practise the story's target sound
-        function highlightFocus(story, text) {
-            if (!story.focus) return text;
-            const focus = new Set(story.focus.map(w => w.toLowerCase()));
-            return text.replace(/[A-Za-z]+/g, w => focus.has(w.toLowerCase()) ? `<span class="text-rose-600">${w}</span>` : w);
+        // Makes every story word tappable, and colours the ones practising the target sound
+        function storyWords(story, text) {
+            const focus = new Set((story.focus || []).map(w => w.toLowerCase()));
+            return text.replace(/[A-Za-z]+(?:'[A-Za-z]+)?/g, w => {
+                const colour = focus.has(w.toLowerCase()) ? 'text-rose-600' : '';
+                return `<span onclick="sayWord(event, this)" class="inline-block rounded-lg px-0.5 hover:bg-yellow-100 ${colour}">${w}</span>`;
+            });
+        }
+
+        function sayWord(event, el) {
+            event.stopPropagation(); // do not also read the whole sentence
+            speakText(el.textContent + '.', 0.8);
+            el.classList.add('bg-yellow-300');
+            setTimeout(() => el.classList.remove('bg-yellow-300'), 800);
         }
 
         function openStory(id) {
@@ -1069,7 +1078,7 @@
             let paragraphsHtml = story.paragraphs.map((p, idx) => `
                 <div onclick="practiceItem('${p.en.replace(/'/g, "\\'")}', 'story-${story.id}-${idx}')" class="card-pop bg-white p-4 rounded-2xl border border-amber-200 shadow-sm cursor-pointer hover:bg-amber-50 active:scale-[0.99] transition mb-3">
                     <div class="flex justify-between items-center">
-                        <p class="text-lg sm:text-xl font-bold eng-font text-amber-900">${highlightFocus(story, p.en)}</p>
+                        <p class="text-lg sm:text-xl font-bold eng-font text-amber-900">${storyWords(story, p.en)}</p>
                         <span class="text-xs bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full font-bold">🔊 ฟัง</span>
                     </div>
                     <p class="text-gray-600 text-sm mt-1">🇹🇭 ${p.th}</p>
@@ -1107,6 +1116,7 @@
                         🔊 ฟังนิทานทั้งเรื่อง
                     </button>
                 </div>
+                <p class="text-sm font-bold text-amber-700 mb-2">👆 แตะที่คำ เพื่อฟังทีละคำ หรือกดปุ่ม 🔊 ฟัง เพื่อฟังทั้งประโยค</p>
                 <div class="space-y-2">
                     ${paragraphsHtml}
                 </div>
