@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>แบบฝึกหัดอ่านภาษาอังกฤษ ป.1 (Full Phonics & 10 Short Stories)</title>
+    <title>แบบฝึกหัดอ่านภาษาอังกฤษ ป.1 (Full Phonics & Short Stories)</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts -->
@@ -102,7 +102,7 @@
         <button onclick="switchTab('phonics')" id="btn-phonics" class="tab-btn px-4 sm:px-6 py-3 rounded-2xl font-bold text-sm sm:text-base shadow-md transition active:scale-95 hover:-translate-y-0.5 bg-emerald-600 text-white flex items-center gap-1.5">🔤 Phonics จัดเต็ม</button>
         <button onclick="switchTab('sightwords')" id="btn-sightwords" class="tab-btn px-4 sm:px-6 py-3 rounded-2xl font-bold text-sm sm:text-base shadow-md transition active:scale-95 hover:-translate-y-0.5 bg-white text-emerald-700 border border-emerald-300 hover:bg-emerald-50 flex items-center gap-1.5">👁️ Sight Words</button>
         <button onclick="switchTab('sentences')" id="btn-sentences" class="tab-btn px-4 sm:px-6 py-3 rounded-2xl font-bold text-sm sm:text-base shadow-md transition active:scale-95 hover:-translate-y-0.5 bg-white text-emerald-700 border border-emerald-300 hover:bg-emerald-50 flex items-center gap-1.5">📖 ประโยคพื้นฐาน</button>
-        <button onclick="switchTab('stories')" id="btn-stories" class="tab-btn px-4 sm:px-6 py-3 rounded-2xl font-bold text-sm sm:text-base shadow-md transition active:scale-95 hover:-translate-y-0.5 bg-white text-emerald-700 border border-emerald-300 hover:bg-emerald-50 flex items-center gap-1.5">📚 10 นิทานสั้น (+ควิซ)</button>
+        <button onclick="switchTab('stories')" id="btn-stories" class="tab-btn px-4 sm:px-6 py-3 rounded-2xl font-bold text-sm sm:text-base shadow-md transition active:scale-95 hover:-translate-y-0.5 bg-white text-emerald-700 border border-emerald-300 hover:bg-emerald-50 flex items-center gap-1.5">📚 นิทานสั้น (+ควิซ)</button>
         <button onclick="switchTab('pet')" id="btn-pet" class="tab-btn px-4 sm:px-6 py-3 rounded-2xl font-bold text-sm sm:text-base shadow-md transition active:scale-95 hover:-translate-y-0.5 bg-white text-pink-600 border border-pink-300 hover:bg-pink-50 flex items-center gap-1.5">🐾 เลี้ยงสัตว์แสนรัก</button>
     </nav>
 
@@ -176,8 +176,8 @@
             <div class="bg-white p-4 sm:p-6 md:p-8 rounded-3xl shadow-sm border border-amber-100">
                 <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-2">
                     <div>
-                        <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-amber-600 eng-font">Part 4: 10 นิทานหรรษา (Short Stories & Quizzes)</h2>
-                        <p class="text-xs sm:text-sm md:text-base text-gray-600">นิทานแสนสนุก 10 เรื่อง พร้อมคำศัพท์ คำแปล และแบบทดสอบความเข้าใจ 5 ข้อทุกเรื่อง! ทำครบได้โบนัสเหรียญพิเศษ</p>
+                        <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-amber-600 eng-font">Part 4: นิทานหรรษา (Short Stories & Quizzes)</h2>
+                        <p class="text-xs sm:text-sm md:text-base text-gray-600">นิทานฝึกอ่านตามเสียง Phonics และนิทานหรรษา รวม 18 เรื่อง พร้อมคำศัพท์ คำแปล และแบบทดสอบความเข้าใจ 5 ข้อทุกเรื่อง! ทำครบได้โบนัสเหรียญพิเศษ</p>
                     </div>
                 </div>
 
@@ -814,7 +814,15 @@
                     { q: "What do I write?", opts: ["Words", "Numbers only", "Pictures"], ans: 0 },
                     { q: "How do I feel about my school?", opts: ["Love it very much", "Dislike it", "Do not care"], ans: 0 }
                 ]
-            }
+            },
+            {"id": 11, "phonics": "สระ a", "title": "Sam and the Cat (แซมกับแมว)", "emoji": "🐱", "focus": ["Sam", "cat", "fat", "sat", "mat", "has", "hat", "can", "nap", "ham"], "paragraphs": [{"en": "Sam has a cat.", "th": "แซมมีแมวหนึ่งตัว"}, {"en": "The cat is fat.", "th": "แมวตัวอ้วน"}, {"en": "The cat sat on a mat.", "th": "แมวนั่งบนเสื่อ"}, {"en": "Sam has a red hat.", "th": "แซมมีหมวกสีแดง"}, {"en": "The cat can nap in the hat.", "th": "แมวงีบในหมวกได้"}], "quiz": [{"q": "Who has a cat?", "opts": ["Sam", "Ben", "Tom"], "ans": 0}, {"q": "How is the cat?", "opts": ["Thin", "Fat", "Wet"], "ans": 1}, {"q": "Where did the cat sit?", "opts": ["On a bed", "On a box", "On a mat"], "ans": 2}, {"q": "What color is the hat?", "opts": ["Red", "Blue", "Green"], "ans": 0}, {"q": "Where can the cat nap?", "opts": ["In a bag", "In the hat", "In a van"], "ans": 1}]},
+            {"id": 12, "phonics": "สระ e", "title": "Ben and the Red Hen (เบนกับแม่ไก่แดง)", "emoji": "🐔", "focus": ["Ben", "red", "hen", "pen", "ten", "eggs", "egg", "bed", "pet", "wet", "let"], "paragraphs": [{"en": "Ben has a red hen.", "th": "เบนมีแม่ไก่สีแดง"}, {"en": "The hen is in the pen.", "th": "แม่ไก่อยู่ในคอก"}, {"en": "The hen has ten eggs.", "th": "แม่ไก่มีไข่สิบฟอง"}, {"en": "The pen is wet.", "th": "คอกเปียก"}, {"en": "Ben let the hen sit on his bed.", "th": "เบนให้แม่ไก่นั่งบนเตียงของเขา"}], "quiz": [{"q": "What does Ben have?", "opts": ["A red hen", "A red hat", "A red car"], "ans": 0}, {"q": "Where is the hen?", "opts": ["In the bed", "In the pen", "In the net"], "ans": 1}, {"q": "How many eggs are there?", "opts": ["Two", "Five", "Ten"], "ans": 2}, {"q": "How is the pen?", "opts": ["Wet", "Hot", "Big"], "ans": 0}, {"q": "Where did the hen sit?", "opts": ["On a mat", "On the bed", "On a log"], "ans": 1}]},
+            {"id": 13, "phonics": "สระ i", "title": "The Big Pig (หมูตัวใหญ่)", "emoji": "🐷", "focus": ["big", "pig", "Tim", "it", "is", "in", "pit", "dig", "sit", "bin", "fig", "wig"], "paragraphs": [{"en": "Tim has a big pig.", "th": "ทิมมีหมูตัวใหญ่"}, {"en": "The pig can dig.", "th": "หมูขุดดินได้"}, {"en": "It digs a big pit.", "th": "มันขุดหลุมใหญ่"}, {"en": "The pig can sit in the pit.", "th": "หมูนั่งในหลุมได้"}, {"en": "Tim gives the pig a fig.", "th": "ทิมให้ลูกมะเดื่อแก่หมู"}], "quiz": [{"q": "What does Tim have?", "opts": ["A big pig", "A big dog", "A big fish"], "ans": 0}, {"q": "What can the pig do?", "opts": ["Fly", "Dig", "Sing"], "ans": 1}, {"q": "What does it dig?", "opts": ["A pan", "A pen", "A pit"], "ans": 2}, {"q": "Where can the pig sit?", "opts": ["In the pit", "In the bin", "On a lid"], "ans": 0}, {"q": "What does Tim give the pig?", "opts": ["A wig", "A fig", "A pin"], "ans": 1}]},
+            {"id": 14, "phonics": "สระ o", "title": "The Dog and the Fox (หมากับสุนัขจิ้งจอก)", "emoji": "🦊", "focus": ["dog", "fox", "Dot", "log", "box", "hop", "hot", "pot", "on", "top", "not"], "paragraphs": [{"en": "Dot is a dog.", "th": "ดอตเป็นสุนัข"}, {"en": "Dot sits on a log.", "th": "ดอตนั่งบนท่อนไม้"}, {"en": "A fox is in a box.", "th": "สุนัขจิ้งจอกอยู่ในกล่อง"}, {"en": "The fox can hop on top.", "th": "จิ้งจอกกระโดดขึ้นไปข้างบนได้"}, {"en": "The day is hot, so they stop.", "th": "วันนี้ร้อน พวกมันจึงหยุด"}], "quiz": [{"q": "Who is Dot?", "opts": ["A dog", "A fox", "A frog"], "ans": 0}, {"q": "Where does Dot sit?", "opts": ["On a box", "On a log", "On a rug"], "ans": 1}, {"q": "Where is the fox?", "opts": ["In a pot", "In a bed", "In a box"], "ans": 2}, {"q": "What can the fox do?", "opts": ["Hop", "Swim", "Read"], "ans": 0}, {"q": "How is the day?", "opts": ["Wet", "Hot", "Cold"], "ans": 1}]},
+            {"id": 15, "phonics": "สระ u", "title": "The Bug in the Mug (แมลงในแก้ว)", "emoji": "🐛", "focus": ["bug", "mug", "rug", "sun", "fun", "run", "up", "jug", "cup", "mud"], "paragraphs": [{"en": "A bug is in my mug.", "th": "มีแมลงอยู่ในแก้วของฉัน"}, {"en": "The bug can get up.", "th": "แมลงปีนขึ้นมาได้"}, {"en": "It runs on the rug.", "th": "มันวิ่งบนพรม"}, {"en": "It runs out in the sun.", "th": "มันวิ่งออกไปกลางแดด"}, {"en": "The bug has fun in the mud.", "th": "แมลงสนุกในโคลน"}], "quiz": [{"q": "Where is the bug at first?", "opts": ["In a mug", "In a jug", "In a hut"], "ans": 0}, {"q": "Where does it run first?", "opts": ["On a bed", "On the rug", "On a bus"], "ans": 1}, {"q": "Where does it go next?", "opts": ["In a box", "In a bag", "In the sun"], "ans": 2}, {"q": "What does the bug have?", "opts": ["Fun", "A gun", "A bun"], "ans": 0}, {"q": "Where is the fun?", "opts": ["In the cup", "In the mud", "In the net"], "ans": 1}]},
+            {"id": 16, "phonics": "Magic E", "title": "A Kite at the Lake (ว่าวที่ทะเลสาบ)", "emoji": "🪁", "focus": ["Jane", "Mike", "like", "likes", "bike", "ride", "kite", "lake", "cake", "home", "five", "time"], "paragraphs": [{"en": "Jane and Mike like to ride a bike.", "th": "เจนกับไมค์ชอบขี่จักรยาน"}, {"en": "They ride to the lake.", "th": "พวกเขาขี่ไปที่ทะเลสาบ"}, {"en": "Mike has a big kite.", "th": "ไมค์มีว่าวตัวใหญ่"}, {"en": "Jane has five cakes.", "th": "เจนมีเค้กห้าชิ้น"}, {"en": "Then it is time to go home.", "th": "แล้วก็ได้เวลากลับบ้าน"}], "quiz": [{"q": "What do they like to ride?", "opts": ["A bike", "A boat", "A bus"], "ans": 0}, {"q": "Where do they go?", "opts": ["To the cave", "To the lake", "To the shop"], "ans": 1}, {"q": "What does Mike have?", "opts": ["A rope", "A bone", "A kite"], "ans": 2}, {"q": "How many cakes does Jane have?", "opts": ["Five", "Nine", "One"], "ans": 0}, {"q": "Where do they go at the end?", "opts": ["To the gate", "Home", "To school"], "ans": 1}]},
+            {"id": 17, "phonics": "sh / ch", "title": "The Ship Shop (ร้านขายเรือ)", "emoji": "🚢", "focus": ["ship", "shop", "shell", "fish", "Chad", "chick", "chips", "lunch", "such", "wish"], "paragraphs": [{"en": "Chad is at the shop.", "th": "แชดอยู่ที่ร้านค้า"}, {"en": "He can see a red ship.", "th": "เขาเห็นเรือสีแดง"}, {"en": "He can see a fish and a shell.", "th": "เขาเห็นปลาและเปลือกหอย"}, {"en": "Chad has a wish for the ship.", "th": "แชดอยากได้เรือลำนั้น"}, {"en": "Then he has fish and chips for lunch.", "th": "แล้วเขากินปลากับมันฝรั่งทอดเป็นอาหารกลางวัน"}], "quiz": [{"q": "Where is Chad?", "opts": ["At the shop", "At the beach", "At home"], "ans": 0}, {"q": "What color is the ship?", "opts": ["Blue", "Red", "Black"], "ans": 1}, {"q": "What can he see with the fish?", "opts": ["A chick", "A chair", "A shell"], "ans": 2}, {"q": "What does Chad wish for?", "opts": ["The ship", "A dog", "A shoe"], "ans": 0}, {"q": "What does he have for lunch?", "opts": ["Cheese", "Fish and chips", "A cherry"], "ans": 1}]},
+            {"id": 18, "phonics": "ee / ai / oa", "title": "The Goat on the Boat (แพะบนเรือ)", "emoji": "🐐", "focus": ["goat", "boat", "rain", "sail", "tail", "see", "sheep", "tree", "green", "toast", "coat"], "paragraphs": [{"en": "A goat is on a boat.", "th": "แพะอยู่บนเรือ"}, {"en": "The goat has a coat.", "th": "แพะมีเสื้อโค้ท"}, {"en": "It can see a sheep by a green tree.", "th": "มันเห็นแกะข้างต้นไม้สีเขียว"}, {"en": "Then the rain comes.", "th": "แล้วฝนก็ตก"}, {"en": "The goat eats toast and waits.", "th": "แพะกินขนมปังปิ้งและรอ"}], "quiz": [{"q": "Where is the goat?", "opts": ["On a boat", "On a road", "In a jeep"], "ans": 0}, {"q": "What does the goat have?", "opts": ["A hat", "A coat", "A sock"], "ans": 1}, {"q": "What can it see?", "opts": ["A queen", "A train", "A sheep"], "ans": 2}, {"q": "What comes then?", "opts": ["The rain", "The snow", "The mail"], "ans": 0}, {"q": "What does the goat eat?", "opts": ["Soap", "Toast", "A seed"], "ans": 1}]}
         ];
 
         // Render Phonics with Filtering & Touch-optimized cards
@@ -1023,17 +1031,32 @@
 
         // Render Stories Menu
         const storiesMenu = document.getElementById('stories-menu');
-        storiesData.forEach((story) => {
+        const storyGroups = [
+            ['📗 ฝึกอ่านเอง: นิทานตามเสียง Phonics', storiesData.filter(s => s.phonics)],
+            ['📚 นิทานหรรษา', storiesData.filter(s => !s.phonics)]
+        ];
+        storyGroups.forEach(([heading, group]) => {
+          storiesMenu.innerHTML += `<h3 class="sm:col-span-2 font-bold text-lg text-amber-700 mt-2">${heading}</h3>`;
+          group.forEach((story) => {
             storiesMenu.innerHTML += `
                 <div onclick="openStory(${story.id})" class="card-pop bg-amber-50 hover:bg-amber-100 active:scale-95 border border-amber-200 p-4 sm:p-5 rounded-3xl cursor-pointer transition shadow-sm flex items-center gap-4 group">
                     <span class="text-4xl sm:text-5xl group-hover:scale-110 transition">${story.emoji}</span>
                     <div>
                         <h3 class="text-base sm:text-lg font-bold eng-font text-amber-900">${story.title}</h3>
+                        ${story.phonics ? `<span class="inline-block mt-1 text-xs font-bold bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">เสียง ${story.phonics}</span>` : ''}
                         <p class="text-xs text-gray-600 mt-1">อ่านเรื่องราว พร้อมควิซ 5 ข้อสะสมดาว ⭐ และเหรียญ 🪙</p>
                     </div>
                 </div>
             `;
+          });
         });
+
+        // Colours the words that practise the story's target sound
+        function highlightFocus(story, text) {
+            if (!story.focus) return text;
+            const focus = new Set(story.focus.map(w => w.toLowerCase()));
+            return text.replace(/[A-Za-z]+/g, w => focus.has(w.toLowerCase()) ? `<span class="text-rose-600">${w}</span>` : w);
+        }
 
         function openStory(id) {
             const story = storiesData.find(s => s.id === id);
@@ -1044,9 +1067,9 @@
             reader.classList.remove('hidden');
 
             let paragraphsHtml = story.paragraphs.map((p, idx) => `
-                <div onclick="practiceItem('${p.en}', 'story-${story.id}-${idx}')" class="card-pop bg-white p-4 rounded-2xl border border-amber-200 shadow-sm cursor-pointer hover:bg-amber-50 active:scale-[0.99] transition mb-3">
+                <div onclick="practiceItem('${p.en.replace(/'/g, "\\'")}', 'story-${story.id}-${idx}')" class="card-pop bg-white p-4 rounded-2xl border border-amber-200 shadow-sm cursor-pointer hover:bg-amber-50 active:scale-[0.99] transition mb-3">
                     <div class="flex justify-between items-center">
-                        <p class="text-lg sm:text-xl font-bold eng-font text-amber-900">${p.en}</p>
+                        <p class="text-lg sm:text-xl font-bold eng-font text-amber-900">${highlightFocus(story, p.en)}</p>
                         <span class="text-xs bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full font-bold">🔊 ฟัง</span>
                     </div>
                     <p class="text-gray-600 text-sm mt-1">🇹🇭 ${p.th}</p>
