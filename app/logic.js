@@ -51,6 +51,8 @@ const CUSTOMER_TYPES = [
 
 // ===== ฟังก์ชัน Lead ลูกค้า =====
 const LEAD_CHANNELS = ["Google","Facebook","IG","Tiktok","แนะนำบอกต่อ","ลูกค้าเก่า","อีเมลแนะนำตัวจากบริษัทเรา","อื่นๆ"];
+// ประเภทลูกค้าที่ "เซลล์ Admin" ดูยอดขายได้ — แยกจากรายการที่เซลล์ Direct ห้ามเห็น (2 ประเภทแอดมิน)
+const ADMIN_VIEW_CUSTOMER_TYPES = ['เวปใหม่ (แอดมิน)', 'เวปเก่า (แอดมิน)', 'สหวัฒน์เก่า'];
 const THAI_PROVINCES = ["กระบี่","กรุงเทพมหานคร","กาญจนบุรี","กาฬสินธุ์","กำแพงเพชร","ขอนแก่น","จันทบุรี","ฉะเชิงเทรา","ชลบุรี","ชัยนาท","ชัยภูมิ","ชุมพร","เชียงราย","เชียงใหม่","ตรัง","ตราด","ตาก","นครนายก","นครปฐม","นครพนม","นครราชสีมา","นครศรีธรรมราช","นครสวรรค์","นนทบุรี","นราธิวาส","น่าน","บึงกาฬ","บุรีรัมย์","ปทุมธานี","ประจวบคีรีขันธ์","ปราจีนบุรี","ปัตตานี","พระนครศรีอยุธยา","พะเยา","พังงา","พัทลุง","พิจิตร","พิษณุโลก","เพชรบุรี","เพชรบูรณ์","แพร่","ภูเก็ต","มหาสารคาม","มุกดาหาร","แม่ฮ่องสอน","ยโสธร","ยะลา","ร้อยเอ็ด","ระนอง","ระยอง","ราชบุรี","ลพบุรี","ลำปาง","ลำพูน","เลย","ศรีสะเกษ","สกลนคร","สงขลา","สตูล","สมุทรปราการ","สมุทรสงคราม","สมุทรสาคร","สระแก้ว","สระบุรี","สิงห์บุรี","สุโขทัย","สุพรรณบุรี","สุราษฎร์ธานี","สุรินทร์","หนองคาย","หนองบัวลำภู","อ่างทอง","อำนาจเจริญ","อุดรธานี","อุตรดิตถ์","อุทัยธานี","อุบลราชธานี"];
 const PRODUCT_TYPES = ["เสื้อโปโล","เสื้อยืด","ชุดนักเรียน","ชุดช็อป","ผ้ากันเปื้อน","หมวก","เสื้อพละโทเร","กางเกงวอร์ม","ถุงผ้า","อื่นๆ"];
 
@@ -1587,7 +1589,7 @@ function updateRoleDesc(){
   const desc = {
     manager: '✅ เข้าถึงทุกอย่าง รวมถึงรายงานค่าใช้จ่าย กำไร/ขาดทุน และจัดการผู้ใช้งาน',
     seller_direct: '✅ การ์ด + ตาราง + Lead + รายงานยอดขายทุกประเภท ❌ ยกเว้นยอดของ เวปใหม่(แอดมิน) และ เวปเก่า(แอดมิน)',
-    seller_admin: '✅ การ์ด + ตาราง + Lead + รายงานยอดขาย เฉพาะ เวปใหม่(แอดมิน) และ เวปเก่า(แอดมิน) เท่านั้น',
+    seller_admin: '✅ การ์ด + ตาราง + Lead + รายงานยอดขาย เฉพาะ เวปใหม่(แอดมิน), เวปเก่า(แอดมิน) และ สหวัฒน์เก่า เท่านั้น',
     purchasing: '✅ ค่าใช้จ่ายรายเดือน/ปี/รายละเอียดหมวด ❌ ไม่เห็นรายงานกำไร/ขาดทุน',
     production: '✅ การ์ด + ตาราง ❌ ไม่เห็นรายงานยอดขายและค่าใช้จ่าย',
     staff: '✅ การ์ด + ตาราง (เท่ากับฝ่ายผลิต) ❌ ไม่เห็นรายงานยอดขาย Lead และค่าใช้จ่าย',
@@ -3825,7 +3827,7 @@ function renderSellerSummary(){
   const _rs = userRole();
   const _allJobs = jobs.filter(j=>j.countInSales!==false);
   const countable = _rs==='seller_admin'
-    ? _allJobs.filter(j=>ADMIN_CT_S.includes(j.customerType))
+    ? _allJobs.filter(j=>ADMIN_VIEW_CUSTOMER_TYPES.includes(j.customerType))
     : _rs==='seller_direct'
       ? _allJobs.filter(j=>!ADMIN_CT_S.includes(j.customerType))
       : _allJobs;
@@ -3930,7 +3932,7 @@ function renderSummaryView(){
 
   // กำหนด customer types ที่มองเห็นตาม role
   let visibleCT;
-  if(_r === 'seller_admin')       visibleCT = ADMIN_CT;
+  if(_r === 'seller_admin')       visibleCT = CUSTOMER_TYPES.filter(ct=>ADMIN_VIEW_CUSTOMER_TYPES.includes(ct));
   else if(_r === 'seller_direct') visibleCT = CUSTOMER_TYPES.filter(ct=>!ADMIN_CT.includes(ct));
   else                             visibleCT = CUSTOMER_TYPES;   // manager/staff: ทั้งหมด
 
@@ -3938,7 +3940,7 @@ function renderSummaryView(){
   let countable = allJobsCountable.filter(j=>visibleCT.includes(j.customerType));
   // กรอง historical ตาม role
   let histForAgg = _r === 'seller_admin'
-    ? historicalSales.filter(h=>ADMIN_CT.includes(h.customerType))
+    ? historicalSales.filter(h=>ADMIN_VIEW_CUSTOMER_TYPES.includes(h.customerType))
     : _r === 'seller_direct'
       ? historicalSales.filter(h=>!ADMIN_CT.includes(h.customerType))
       : historicalSales;   // manager: เห็นทุก type รวม admin

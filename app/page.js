@@ -315,7 +315,7 @@ export default function Home() {
             <input type="checkbox" id="perm_summary_direct" style={{"width":"14px","height":"14px"}} /> ยอดขาย (ยกเว้น Admin type)
           </label>
           <label style={{"display":"flex","alignItems":"center","gap":"6px","fontSize":"12.5px","cursor":"pointer"}}>
-            <input type="checkbox" id="perm_summary_admin" style={{"width":"14px","height":"14px"}} /> ยอดขายเฉพาะ Admin type
+            <input type="checkbox" id="perm_summary_admin" style={{"width":"14px","height":"14px"}} /> ยอดขายเฉพาะ Admin type + สหวัฒน์เก่า
           </label>
           <label style={{"display":"flex","alignItems":"center","gap":"6px","fontSize":"12.5px","cursor":"pointer"}}>
             <input type="checkbox" id="perm_lead" style={{"width":"14px","height":"14px"}} /> Lead
